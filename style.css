@@ -1,0 +1,1507 @@
+/* NADAL ZOMBIE — Vila Roure: hivern maleït */
+:root {
+  color-scheme: dark;
+  --nit: #080d12;
+  --nit-2: #101a20;
+  --neu: #e8f3ed;
+  --gel: #a9d8d0;
+  --verd: #244b3e;
+  --verd-clar: #6d9a78;
+  --sang: #9d2939;
+  --brasa: #e3a34b;
+  --vidre: rgba(15, 27, 30, .88);
+  --vora: rgba(180, 218, 198, .22);
+  --ombra: 0 24px 70px rgba(0, 0, 0, .52);
+  --ample: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 150px;
+  scrollbar-color: #527b68 #0a1115;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--neu);
+  font: 16px/1.75 "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 91, 73, .36), transparent 42rem),
+    linear-gradient(180deg, rgba(4, 8, 12, .5), rgba(4, 8, 12, .96)),
+    url("img/bg-terror-noise.png") center top / cover fixed,
+    var(--nit);
+  background-blend-mode: screen, multiply, normal, normal;
+  position: relative;
+}
+
+/* Neu en suspens i una boira freda per tota la vila */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+body::before {
+  opacity: .43;
+  background-image: url("img/overlay-flocs.svg");
+  background-repeat: repeat;
+  background-size: 390px auto;
+  mix-blend-mode: screen;
+  animation: nevada 34s linear infinite;
+}
+
+body::after {
+  opacity: .2;
+  background:
+    radial-gradient(ellipse at 12% 20%, rgba(173, 224, 206, .24), transparent 25%),
+    radial-gradient(ellipse at 88% 55%, rgba(157, 41, 57, .2), transparent 28%),
+    url("img/overlay-esquitxos.svg") center / 1050px auto no-repeat;
+  mix-blend-mode: screen;
+  animation: boira 13s ease-in-out infinite alternate;
+}
+
+@keyframes nevada {
+  from { background-position: 0 -390px; }
+  to { background-position: 0 390px; }
+}
+@keyframes boira {
+  from { transform: translate3d(-.5%, -1%, 0); opacity: .13; }
+  to { transform: translate3d(.5%, 1%, 0); opacity: .27; }
+}
+@keyframes brasa {
+  0%, 100% { text-shadow: 0 0 8px rgba(227,163,75,.25), 0 0 24px rgba(157,41,57,.2); }
+  50% { text-shadow: 0 0 15px rgba(227,163,75,.72), 0 0 38px rgba(157,41,57,.42); }
+}
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pols {
+  0%, 100% { box-shadow: 0 0 0 rgba(227,163,75,0); }
+  50% { box-shadow: 0 0 24px rgba(227,163,75,.12); }
+}
+
+::selection { color: #fff; background: var(--sang); }
+
+a { color: #b6e2d2; text-decoration-color: rgba(182,226,210,.45); text-underline-offset: 4px; }
+a:hover { color: #ffd18b; text-decoration-color: currentColor; }
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 100;
+  padding: .7rem 1rem;
+  color: var(--nit);
+  background: var(--neu);
+  border-radius: 6px;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Capçalera com la façana d'una casa de poble a mitjanit */
+.site-header {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(169,216,208,.32);
+  background:
+    linear-gradient(115deg, rgba(5,12,16,.98), rgba(16,39,33,.94) 54%, rgba(48,17,25,.96)),
+    var(--nit);
+  box-shadow: 0 18px 55px rgba(0,0,0,.62), inset 0 -2px 0 rgba(227,163,75,.18);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .32;
+  background:
+    linear-gradient(135deg, transparent 0 47%, rgba(255,255,255,.07) 48% 49%, transparent 50%),
+    repeating-linear-gradient(90deg, transparent 0 78px, rgba(169,216,208,.06) 79px 80px);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.site-header::after {
+  content: "✦  ❄  ✦";
+  position: absolute;
+  right: max(4vw, calc((100vw - var(--ample)) / 2));
+  top: 25px;
+  color: rgba(227,163,75,.65);
+  font-size: 1.25rem;
+  letter-spacing: 1.2rem;
+  text-shadow: 0 0 18px rgba(227,163,75,.35);
+  pointer-events: none;
+}
+
+.brand {
+  width: min(var(--ample), calc(100% - 3rem));
+  margin: auto;
+  padding: 2.8rem 0 1.65rem;
+  text-align: center;
+}
+
+.brand h1 {
+  margin: 0;
+  color: #f0f3e8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 8vw, 6.7rem);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 0 #182b25, 0 8px 0 rgba(0,0,0,.3), 0 0 32px rgba(169,216,208,.22);
+  animation: entrada .9s both, brasa 5s ease-in-out 1s infinite;
+}
+
+.brand h1::before {
+  content: "☠";
+  display: block;
+  margin-bottom: .3rem;
+  color: var(--brasa);
+  font-family: Georgia, serif;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  text-shadow: 0 0 18px rgba(227,163,75,.45);
+}
+
+.brand .mark {
+  color: #d65b57;
+  text-shadow: 0 3px 0 #471b25, 0 0 22px rgba(190,48,57,.4);
+}
+
+.tagline {
+  margin: 1rem 0 0;
+  color: #c3d8cd;
+  font-family: Georgia, serif;
+  font-size: clamp(.95rem, 2vw, 1.2rem);
+  font-style: italic;
+  letter-spacing: .16em;
+}
+
+/* Navegació com una garlanda fosca amb petits llums */
+.main-nav {
+  border-top: 1px solid rgba(169,216,208,.12);
+  background: rgba(3,8,11,.48);
+  backdrop-filter: blur(12px);
+}
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  width: min(var(--ample), calc(100% - 2rem));
+  margin: auto;
+  padding: .85rem 0 1rem;
+  list-style: none;
+}
+.main-nav a {
+  display: block;
+  position: relative;
+  padding: .48rem .78rem;
+  border: 1px solid rgba(169,216,208,.16);
+  border-radius: 3px 12px 3px 12px;
+  color: #d8e6dc;
+  background: linear-gradient(145deg, rgba(37,76,59,.55), rgba(22,28,30,.8));
+  font-size: .79rem;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-decoration: none;
+  transition: .25s ease;
+}
+.main-nav a::before {
+  content: "✧";
+  margin-right: .38rem;
+  color: var(--brasa);
+}
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(227,163,75,.7);
+  color: #fff2d6;
+  background: linear-gradient(145deg, #6a2931, #243e34);
+  box-shadow: 0 7px 22px rgba(0,0,0,.35), 0 0 16px rgba(227,163,75,.12);
+}
+
+/* Distribució principal */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  align-items: start;
+  gap: 1.6rem;
+  width: min(var(--ample), calc(100% - 3rem));
+  margin: 2.4rem auto 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.content {
+  min-width: 0;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.content section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.2rem, 2.6vw, 2rem);
+  border: 1px solid var(--vora);
+  border-radius: 5px 22px 5px 22px;
+  background:
+    linear-gradient(135deg, rgba(27,48,42,.94), rgba(10,18,22,.96) 58%, rgba(37,19,25,.91));
+  box-shadow: var(--ombra), inset 0 1px 0 rgba(255,255,255,.055);
+  animation: entrada .65s both;
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.content section:nth-child(2n) {
+  background:
+    linear-gradient(125deg, rgba(28,38,35,.96), rgba(12,19,23,.96) 65%, rgba(48,24,29,.88));
+}
+.content section:hover {
+  transform: translateY(-3px);
+  border-color: rgba(227,163,75,.38);
+  box-shadow: 0 28px 75px rgba(0,0,0,.58), 0 0 24px rgba(169,216,208,.055);
+}
+.content section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--verd-clar), var(--brasa), var(--sang), transparent);
+  opacity: .8;
+}
+.content section::after {
+  content: "✦";
+  position: absolute;
+  right: 1.15rem;
+  top: .65rem;
+  color: rgba(227,163,75,.22);
+  font-size: 1.1rem;
+}
+
+.content h2,
+.sidebar h2 {
+  position: relative;
+  margin: 0 0 1.15rem;
+  padding: 0 0 .75rem;
+  color: #e6eee4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 14px rgba(169,216,208,.13);
+}
+.content h2::after,
+.sidebar h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(170px, 42%);
+  height: 2px;
+  background: linear-gradient(90deg, var(--brasa), var(--sang), transparent);
+}
+.content h3,
+.sidebar h3 {
+  color: #e6b76f;
+  font-family: Georgia, serif;
+  font-size: 1.13rem;
+  letter-spacing: .07em;
+}
+p { margin: .65rem 0 1rem; }
+strong { color: #f2c77f; }
+em { color: #b9dfd0; }
+abbr { text-decoration-color: var(--brasa); cursor: help; }
+cite { color: #c2d7ca; }
+q { color: #f2c77f; }
+
+.content ol,
+.content ul,
+.sidebar ul {
+  padding-left: 1.45rem;
+}
+.content li,
+.sidebar li {
+  padding: .18rem 0 .18rem .2rem;
+}
+.content li::marker,
+.sidebar li::marker { color: var(--brasa); }
+.content section > ol > li::marker { font-weight: 900; }
+
+time {
+  display: inline-block;
+  padding: .08rem .42rem;
+  border: 1px solid rgba(227,163,75,.35);
+  border-radius: 3px;
+  color: #ffd28b;
+  background: rgba(117,67,35,.18);
+  font-family: "Courier New", monospace;
+  font-size: .92em;
+  font-weight: 700;
+  box-shadow: inset 0 0 12px rgba(227,163,75,.07);
+}
+
+/* Taules amb capçalera de ferro i files il·luminades */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid rgba(169,216,208,.2);
+  border-radius: 8px;
+  background: rgba(4,10,13,.38);
+  font-size: .94rem;
+}
+caption {
+  caption-side: bottom;
+  padding: .8rem .35rem 0;
+  color: #9fb9ad;
+  font-family: Georgia, serif;
+  font-style: italic;
+  text-align: left;
+}
+thead th {
+  padding: .85rem .75rem;
+  color: #f5e8ce;
+  background: linear-gradient(120deg, #344e40, #4b2730);
+  border-bottom: 2px solid var(--brasa);
+  text-align: left;
+  font-family: Georgia, serif;
+  letter-spacing: .035em;
+}
+tbody td,
+tbody th {
+  padding: .72rem .75rem;
+  border-bottom: 1px solid rgba(169,216,208,.12);
+  text-align: left;
+}
+tbody tr:nth-child(even) { background: rgba(169,216,208,.045); }
+tbody tr:hover { background: rgba(227,163,75,.1); }
+tbody tr:last-child td,
+tbody tr:last-child th { border-bottom: 0; }
+tbody th { color: #e8bd7a; }
+
+/* Mapa com marc i resplendor de gel */
+figure { margin: 1.2rem 0 .2rem; }
+.mapa {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 570px;
+  object-fit: contain;
+  padding: .55rem;
+  border: 1px solid rgba(169,216,208,.42);
+  border-radius: 5px 18px 5px 18px;
+  background:
+    linear-gradient(135deg, rgba(169,216,208,.12), transparent 45%),
+    #111b1d;
+  box-shadow: 0 0 0 5px rgba(169,216,208,.035), 0 18px 38px rgba(0,0,0,.45), 0 0 28px rgba(169,216,208,.1);
+  transition: filter .35s ease, transform .35s ease;
+}
+.mapa:hover {
+  filter: contrast(1.08) brightness(1.12) saturate(1.12);
+  transform: scale(1.012);
+}
+figcaption {
+  margin-top: .75rem;
+  color: #b7cfc2;
+  font-size: .9rem;
+  text-align: center;
+}
+mark {
+  padding: .14rem .42rem;
+  border: 1px solid rgba(227,163,75,.3);
+  border-radius: 3px;
+  color: #ffe0a6;
+  background: linear-gradient(120deg, rgba(117,67,35,.55), rgba(157,41,57,.28));
+  box-shadow: 0 0 12px rgba(227,163,75,.08);
+}
+
+/* Cronologia convertida visualment en una ruta d'emergència */
+#cronologia ol {
+  position: relative;
+  margin: 1.4rem 0 .2rem .3rem;
+  padding: 0 0 0 2rem;
+  list-style: none;
+}
+#cronologia ol::before {
+  content: "";
+  position: absolute;
+  top: .55rem;
+  bottom: .7rem;
+  left: .48rem;
+  width: 2px;
+  background: linear-gradient(var(--gel), var(--verd-clar), var(--sang), var(--brasa));
+  box-shadow: 0 0 12px rgba(169,216,208,.25);
+}
+#cronologia li {
+  position: relative;
+  margin: 0 0 .85rem;
+  padding: .55rem .85rem;
+  border: 1px solid rgba(169,216,208,.13);
+  border-radius: 3px 12px 3px 12px;
+  background: rgba(3,9,12,.32);
+}
+#cronologia li::before {
+  content: "";
+  position: absolute;
+  left: -1.92rem;
+  top: 1rem;
+  width: .68rem;
+  height: .68rem;
+  border: 2px solid #d5e8d9;
+  border-radius: 50%;
+  background: var(--sang);
+  box-shadow: 0 0 0 4px rgba(157,41,57,.16), 0 0 15px rgba(227,163,75,.28);
+}
+#cronologia li:last-child { border-color: rgba(227,163,75,.35); }
+
+/* Pista destacada com aire de profecia */
+blockquote {
+  position: relative;
+  margin: 1.2rem 0 .2rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  border: 1px solid rgba(227,163,75,.28);
+  border-left: 5px solid var(--sang);
+  border-radius: 4px 16px 4px 16px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(157,41,57,.19), transparent 55%),
+    linear-gradient(120deg, rgba(50,35,29,.75), rgba(10,17,19,.86));
+  box-shadow: inset 0 0 25px rgba(0,0,0,.22), 0 10px 30px rgba(0,0,0,.2);
+}
+blockquote::after {
+  content: "❄";
+  position: absolute;
+  top: .45rem;
+  right: .8rem;
+  color: rgba(169,216,208,.4);
+  font-size: 1.4rem;
+}
+blockquote p {
+  margin: 0 0 .6rem;
+  color: #f3d9aa;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+}
+blockquote cite { font-size: .88rem; }
+
+/* FAQ amb desplegables */
+details {
+  margin-top: .7rem;
+  padding: .95rem 1rem;
+  border: 1px solid rgba(169,216,208,.2);
+  border-radius: 4px 12px 4px 12px;
+  background: rgba(3,9,12,.4);
+  transition: border-color .25s ease, background .25s ease;
+}
+details[open] {
+  border-color: rgba(227,163,75,.48);
+  background: rgba(45,34,27,.4);
+}
+summary {
+  color: #e8c486;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "＋";
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-right: .65rem;
+  border: 1px solid rgba(227,163,75,.35);
+  border-radius: 50%;
+  color: var(--brasa);
+  transition: transform .25s ease;
+}
+details[open] summary::before { content: "−"; transform: rotate(180deg); }
+details p { margin: .8rem .2rem .15rem 2.1rem; color: #c8d8ce; }
+
+/* Panell lateral: tauler d'avisos del poble */
+.sidebar {
+  position: sticky;
+  top: 1.2rem;
+  align-self: start;
+  padding: 1.45rem 1.3rem;
+  border: 1px solid rgba(227,163,75,.3);
+  border-radius: 5px 20px 5px 20px;
+  background:
+    linear-gradient(160deg, rgba(40,66,50,.92), rgba(11,18,21,.97) 48%, rgba(48,20,27,.94));
+  box-shadow: var(--ombra), inset 0 0 0 4px rgba(255,255,255,.018);
+}
+.sidebar::before {
+  content: "✧ AVÍS MUNICIPAL ✧";
+  display: block;
+  margin: -.25rem 0 1.1rem;
+  padding: .45rem .2rem;
+  border-top: 1px solid rgba(227,163,75,.28);
+  border-bottom: 1px solid rgba(227,163,75,.28);
+  color: #e5b66e;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .19em;
+  text-align: center;
+}
+.sidebar h2 { font-size: 1.55rem; }
+.sidebar h3 {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(169,216,208,.16);
+}
+.sidebar ul {
+  margin: .6rem 0 1rem;
+  padding-left: 1.1rem;
+  color: #d1dfd5;
+}
+.sidebar p { color: #c0d0c7; }
+
+/* Peu de pàgina */
+.site-footer {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 2rem 1rem 2.5rem;
+  border-top: 1px solid rgba(169,216,208,.18);
+  color: #a9c2b5;
+  background: linear-gradient(90deg, transparent, rgba(15,32,27,.88), transparent);
+  font-family: Georgia, serif;
+  letter-spacing: .08em;
+  text-align: center;
+}
+.site-footer p { margin: 0; }
+
+/* Accessibilitat i moviment reduït */
+:focus-visible {
+  outline: 3px solid var(--brasa);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    width: min(100% - 2rem, 760px);
+  }
+  .sidebar { position: static; }
+  .site-header::after { right: 1rem; opacity: .45; }
+}
+
+@media (max-width: 600px) {
+  .brand { width: calc(100% - 2rem); padding: 2.4rem 0 1.3rem; }
+  .brand h1 { font-size: clamp(2.5rem, 13vw, 4.2rem); }
+  .tagline { letter-spacing: .06em; }
+  .main-nav ul { justify-content: flex-start; gap: .35rem; padding: .7rem .2rem .85rem; }
+  .main-nav a { padding: .42rem .58rem; font-size: .72rem; }
+  .layout { margin-top: 1.2rem; }
+  .content section { padding: 1.1rem; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+  .mapa { max-height: 390px; }
+}
+
+/* ============================================================
+   REESTILITZACIO II — NIT DE NADAL MALEÏDA
+   Una atmosfera de conte nadalenc convertit en malson.
+   ============================================================ */
+
+:root {
+  --nit: #050309;
+  --nit-2: #100712;
+  --neu: #f2e8e8;
+  --gel: #b7c8d8;
+  --verd: #17251d;
+  --verd-clar: #526b4c;
+  --sang: #d20d2f;
+  --brasa: #ff6a19;
+  --vidre: rgba(15, 8, 15, .94);
+  --vora: rgba(210, 13, 47, .34);
+  --ombra: 0 25px 80px rgba(0, 0, 0, .82);
+  --ample: 1240px;
+}
+
+html {
+  scrollbar-color: #a20d2b #08040a;
+  background: #050309;
+}
+
+body {
+  color: #eee2e5;
+  font-family: "Palatino Linotype", Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(181, 0, 35, .23), transparent 34rem),
+    radial-gradient(ellipse at 8% 38%, rgba(91, 10, 48, .2), transparent 32rem),
+    radial-gradient(ellipse at 93% 67%, rgba(255, 76, 12, .09), transparent 28rem),
+    linear-gradient(180deg, #09040d 0%, #08050b 42%, #030307 100%),
+    url("img/bg-terror-noise.png") center / 650px repeat;
+  background-blend-mode: screen, screen, screen, normal, soft-light;
+}
+
+/* Boira, neu i una lluna roja al fons de la capçalera */
+body::before {
+  opacity: .56;
+  background-image: url("img/overlay-flocs.svg");
+  background-size: 270px auto;
+  filter: brightness(1.35) contrast(1.2);
+  animation: nevada 23s linear infinite;
+}
+body::after {
+  opacity: .3;
+  background:
+    radial-gradient(circle at 78% 9%, rgba(255, 13, 43, .22), transparent 19rem),
+    radial-gradient(ellipse at 50% 48%, rgba(151, 9, 33, .13), transparent 38rem),
+    url("img/overlay-esquitxos.svg") center / 780px auto repeat;
+  mix-blend-mode: screen;
+  animation: boira 9s ease-in-out infinite alternate;
+}
+
+@keyframes lluna-polsa {
+  0%, 100% { box-shadow: 0 0 24px 8px rgba(255, 0, 39, .2), 0 0 85px 28px rgba(174, 0, 33, .16); }
+  50% { box-shadow: 0 0 38px 13px rgba(255, 28, 54, .38), 0 0 120px 42px rgba(174, 0, 33, .26); }
+}
+@keyframes llum-malalta {
+  0%, 18%, 20%, 62%, 64%, 100% { opacity: 1; }
+  19%, 63% { opacity: .48; }
+}
+@keyframes degoteig {
+  0%, 100% { transform: scaleY(.88); }
+  50% { transform: scaleY(1.12); }
+}
+@keyframes brasa-roja {
+  0%, 100% { text-shadow: 0 0 5px #ff321d, 0 0 18px rgba(211, 0, 38, .55), 2px 4px 0 #26040d; }
+  50% { text-shadow: 0 0 12px #ff6b20, 0 0 35px rgba(255, 0, 40, .9), 2px 4px 0 #26040d; }
+}
+@keyframes aparicio {
+  from { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+::selection { color: #fff; background: #b6002d; }
+a { color: #ff9a76; text-decoration-color: rgba(255, 90, 60, .6); }
+a:hover { color: #fff0c8; text-shadow: 0 0 12px #ff4b21; }
+strong { color: #ff9b69; text-shadow: 0 0 9px rgba(207, 16, 43, .24); }
+em { color: #d4a9bd; }
+q { color: #ffb56e; }
+
+/* Capçalera: cel roig, arbres negres i rètol de pel·lícula */
+.site-header {
+  min-height: 390px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-bottom: 4px solid #5b071d;
+  background:
+    radial-gradient(circle at 77% 27%, rgba(255, 13, 43, .2), transparent 13rem),
+    radial-gradient(ellipse at 50% 0%, rgba(108, 0, 27, .7), transparent 33rem),
+    linear-gradient(180deg, rgba(4, 2, 8, .25), rgba(4, 2, 8, .96)),
+    repeating-linear-gradient(110deg, transparent 0 65px, rgba(255,255,255,.018) 66px 67px),
+    #09040b;
+  box-shadow: 0 24px 80px #000, inset 0 -18px 30px rgba(0,0,0,.7);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -105px;
+  right: 8%;
+  width: clamp(150px, 23vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: .9;
+  background:
+    radial-gradient(circle at 35% 32%, rgba(255, 168, 139, .85) 0 2%, transparent 3%),
+    radial-gradient(circle at 62% 58%, rgba(65, 0, 23, .42) 0 8%, transparent 9%),
+    radial-gradient(circle at 28% 70%, rgba(85, 0, 28, .4) 0 7%, transparent 8%),
+    radial-gradient(circle at 50% 50%, #ff334b 0%, #c50035 42%, #67001f 68%, rgba(49,0,20,.1) 72%);
+  box-shadow: 0 0 25px 8px rgba(255, 0, 38, .3), 0 0 100px 34px rgba(170, 0, 37, .22);
+  animation: lluna-polsa 7s ease-in-out infinite;
+  mask-image: radial-gradient(circle, #000 65%, transparent 72%);
+}
+.site-header::after {
+  content: "☠   ✦   ☠";
+  top: auto;
+  bottom: 1.2rem;
+  right: 0;
+  left: 0;
+  color: rgba(255, 95, 55, .7);
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 1.8rem;
+  text-shadow: 0 0 18px #f20b32;
+}
+.brand {
+  position: relative;
+  width: min(var(--ample), calc(100% - 2rem));
+  padding: 5rem 0 2.8rem;
+  text-align: left;
+}
+.brand::before {
+  content: "✦  ✧  ☠  ✧  ✦";
+  display: block;
+  margin: 0 0 1.2rem .3rem;
+  color: #ff6b32;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: .9rem;
+  text-shadow: 0 0 18px #e10a31;
+  animation: llum-malalta 5s infinite;
+}
+.brand h1 {
+  max-width: 900px;
+  color: #f6e8e4;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", fantasy;
+  font-size: clamp(4rem, 11vw, 9rem);
+  font-weight: 900;
+  line-height: .78;
+  letter-spacing: .025em;
+  text-align: left;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1px rgba(255, 90, 65, .35);
+  text-shadow: 0 3px 0 #6e071e, 0 7px 0 #26030d, 0 12px 25px #000, 0 0 35px rgba(235, 0, 44, .6);
+  animation: aparicio 1s both, brasa-roja 4s ease-in-out 1s infinite;
+}
+.brand h1::before {
+  content: "☠";
+  display: inline-block;
+  margin: 0 .35em 0 0;
+  color: #ff5b24;
+  font-size: .36em;
+  vertical-align: .28em;
+  text-shadow: 0 0 20px #f20b32;
+}
+.brand .mark {
+  color: #d90032;
+  text-shadow: 0 3px 0 #42000f, 0 7px 0 #180008, 0 0 25px #ff1d3d;
+}
+.tagline {
+  display: inline-block;
+  margin: 1.7rem 0 0 .35rem;
+  padding: .5rem 1rem;
+  border-left: 4px solid #f04427;
+  color: #f1c5c6;
+  background: linear-gradient(90deg, rgba(87, 0, 24, .65), transparent);
+  font-family: Georgia, serif;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-style: italic;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 9px #000;
+}
+
+/* Menú com una garlanda de llums d'emergència */
+.main-nav {
+  position: relative;
+  border: 0;
+  border-top: 1px solid rgba(255, 71, 48, .25);
+  background: rgba(3, 2, 6, .9);
+  box-shadow: 0 -8px 25px rgba(0,0,0,.35), 0 10px 25px rgba(0,0,0,.5);
+  backdrop-filter: blur(14px);
+}
+.main-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 4%;
+  right: 4%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #ff3b22 0 5px, transparent 5px 35px, #d40036 35px 40px, transparent 40px 70px);
+  box-shadow: 0 0 12px rgba(255, 35, 29, .8);
+}
+.main-nav ul { padding: 1rem 0 1.15rem; gap: .55rem; }
+.main-nav a {
+  padding: .55rem .85rem;
+  border: 1px solid rgba(192, 34, 55, .35);
+  border-radius: 2px;
+  color: #e8c9cd;
+  background: linear-gradient(180deg, rgba(54, 9, 23, .86), rgba(12, 5, 12, .95));
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 4px 10px #000;
+  font-family: Georgia, serif;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.main-nav a::before { content: "✦"; color: #ff5a26; }
+.main-nav a:hover, .main-nav a:focus-visible {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: #ff5b34;
+  color: #fff;
+  background: linear-gradient(140deg, #9b092d, #260713 75%);
+  box-shadow: 0 0 8px #f20b32, 0 0 25px rgba(255, 37, 35, .4), 0 8px 18px #000;
+}
+
+/* Distribució: tauler d'expedient paranormal */
+.layout {
+  width: min(var(--ample), calc(100% - 3rem));
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+.content { gap: 2rem; }
+.content section {
+  padding: clamp(1.35rem, 3vw, 2.5rem);
+  border: 1px solid rgba(192, 20, 48, .42);
+  border-radius: 0;
+  background:
+    linear-gradient(135deg, rgba(28, 9, 20, .97), rgba(8, 6, 12, .97) 55%, rgba(31, 7, 17, .96)),
+    url("img/bg-terror-noise.png") center / 450px;
+  box-shadow: 0 22px 65px rgba(0,0,0,.78), inset 0 0 45px rgba(125, 0, 32, .12), inset 0 1px rgba(255,255,255,.06);
+  animation: aparicio .8s both;
+  clip-path: polygon(0 0, 97% 0, 100% 2.5%, 100% 100%, 3% 100%, 0 97%);
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease, filter .35s ease;
+}
+.content section:nth-child(2n) {
+  background:
+    linear-gradient(120deg, rgba(16, 11, 18, .98), rgba(38, 6, 18, .96) 58%, rgba(9, 5, 12, .98)),
+    url("img/bg-terror-noise.png") center / 430px;
+}
+.content section:hover {
+  transform: translateY(-6px) scale(1.006);
+  border-color: rgba(255, 69, 43, .8);
+  box-shadow: 0 30px 85px rgba(0,0,0,.9), 0 0 28px rgba(205, 0, 44, .2), inset 0 0 45px rgba(125,0,32,.18);
+  filter: saturate(1.12);
+}
+.content section::before {
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #5c061c 10%, #f02a2e 35%, #ff6a1a 52%, #8c092b 85%, transparent);
+  box-shadow: 0 0 15px rgba(255, 36, 35, .6);
+}
+.content section::after {
+  content: "☠";
+  top: .7rem;
+  right: 1rem;
+  color: rgba(255, 73, 43, .25);
+  font-size: 1.5rem;
+  text-shadow: 0 0 15px rgba(255,0,38,.3);
+}
+
+.content h2, .sidebar h2 {
+  margin-bottom: 1.5rem;
+  padding: .15rem 0 .95rem;
+  color: #f6e3df;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", fantasy;
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 2px 3px 0 #3c0615, 0 0 18px rgba(221, 0, 44, .28);
+}
+.content h2::before {
+  content: "✦";
+  margin-right: .65rem;
+  color: #ff5428;
+  font-family: Georgia, serif;
+  font-size: .72em;
+  text-shadow: 0 0 13px #f20b32;
+}
+.content h2::after, .sidebar h2::after {
+  width: min(250px, 65%);
+  height: 3px;
+  background: linear-gradient(90deg, #e20a37, #ff6b23 40%, rgba(255,107,35,0));
+  box-shadow: 0 0 13px rgba(255, 39, 39, .45);
+}
+.content h3, .sidebar h3 {
+  color: #ff8653;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  letter-spacing: .06em;
+  text-shadow: 0 0 12px rgba(205,0,40,.35);
+}
+
+/* Detalls nadalencs macabres dins del contingut */
+.content li::marker, .sidebar li::marker { color: #ff552c; }
+.content li, .sidebar li { padding-top: .28rem; padding-bottom: .28rem; }
+.content ul li::marker { content: "✦  "; font-size: .8em; }
+.content ol { counter-reset: passos; }
+.content ol > li::marker { color: #ff7444; font-family: Georgia, serif; font-weight: 900; }
+code {
+  padding: .12rem .38rem;
+  border: 1px solid rgba(255, 80, 55, .3);
+  color: #ffb18a;
+  background: rgba(75, 4, 24, .5);
+  box-shadow: inset 0 0 10px rgba(255,0,35,.1);
+}
+time {
+  border: 1px solid rgba(255, 82, 44, .55);
+  border-radius: 0;
+  color: #ffd2a0;
+  background: linear-gradient(120deg, rgba(117, 5, 32, .55), rgba(36, 7, 16, .8));
+  box-shadow: 0 0 12px rgba(255, 38, 29, .14), inset 0 0 10px rgba(255, 100, 30, .1);
+}
+mark {
+  border: 1px solid rgba(255, 92, 48, .5);
+  border-radius: 0;
+  color: #ffe3b2;
+  background: linear-gradient(120deg, #7d0827, #32101b);
+  box-shadow: 0 0 13px rgba(215, 0, 45, .2);
+}
+
+/* Taules com registres d'un expedient maleït */
+table {
+  border: 1px solid rgba(201, 34, 56, .5);
+  border-radius: 0;
+  background: rgba(4, 3, 8, .78);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+thead th {
+  color: #ffe2d6;
+  background: linear-gradient(110deg, #65091f, #260914 70%, #4d170d);
+  border-bottom: 2px solid #ff5429;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+tbody td, tbody th { border-bottom: 1px solid rgba(202, 34, 56, .2); }
+tbody tr:nth-child(even) { background: rgba(119, 5, 34, .13); }
+tbody tr:hover { background: rgba(255, 62, 33, .15); }
+tbody th { color: #ff9a68; }
+caption { color: #c99eaa; }
+
+/* El mapa es ara un document trobat entre les runes */
+figure { position: relative; }
+.mapa {
+  padding: .75rem;
+  border: 2px solid #6f1028;
+  border-radius: 0;
+  background: linear-gradient(135deg, #240812, #09060d);
+  filter: sepia(.24) saturate(.82) contrast(1.13) brightness(.82);
+  box-shadow: 0 0 0 7px rgba(93, 4, 28, .22), 0 22px 50px #000, 0 0 32px rgba(204, 0, 42, .2);
+  transition: filter .4s ease, transform .4s ease, box-shadow .4s ease;
+}
+.mapa:hover {
+  filter: sepia(.1) saturate(1.15) contrast(1.18) brightness(1.02);
+  transform: scale(1.018) rotate(-.25deg);
+  box-shadow: 0 0 0 7px rgba(93, 4, 28, .3), 0 25px 55px #000, 0 0 42px rgba(255, 38, 35, .28);
+}
+figcaption { color: #d6b8bf; font-family: Georgia, serif; font-style: italic; }
+
+/* Cronologia: una cadena d'incidents */
+#cronologia ol::before {
+  width: 3px;
+  background: linear-gradient(#ff6a1a, #c50035 45%, #43071c);
+  box-shadow: 0 0 15px rgba(255, 38, 35, .5);
+}
+#cronologia li {
+  border: 1px solid rgba(183, 20, 48, .35);
+  border-radius: 0;
+  background: linear-gradient(100deg, rgba(72, 5, 24, .35), rgba(5, 4, 9, .7));
+  box-shadow: inset 3px 0 rgba(206, 12, 48, .2);
+}
+#cronologia li::before {
+  border: 2px solid #ff7b43;
+  border-radius: 0;
+  background: #8d092b;
+  box-shadow: 0 0 0 4px rgba(157, 0, 35, .25), 0 0 18px #f20b32;
+  transform: rotate(45deg);
+}
+
+/* Profecia escrita amb tinta vermella */
+blockquote {
+  border: 1px solid rgba(227, 33, 54, .48);
+  border-left: 6px solid #d40035;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(190, 0, 40, .25), transparent 55%),
+    linear-gradient(120deg, rgba(45, 5, 19, .9), rgba(8, 5, 11, .96));
+  box-shadow: inset 0 0 40px rgba(0,0,0,.55), 0 15px 35px rgba(0,0,0,.35);
+}
+blockquote::before {
+  content: "❝";
+  position: absolute;
+  top: -.35rem;
+  left: .8rem;
+  color: rgba(255, 65, 43, .22);
+  font-family: Georgia, serif;
+  font-size: 5rem;
+}
+blockquote::after {
+  content: "☠";
+  color: rgba(255, 72, 40, .5);
+  text-shadow: 0 0 14px rgba(211,0,42,.5);
+}
+blockquote p { position: relative; color: #ffd0b0; font-size: 1.35rem; text-shadow: 0 0 14px rgba(214,0,44,.25); }
+
+/* FAQ com pestanyes de fitxer confidencial */
+details {
+  border: 1px solid rgba(195, 25, 52, .38);
+  border-radius: 0;
+  background: rgba(5, 3, 9, .72);
+}
+details[open] {
+  border-color: #ed482d;
+  background: linear-gradient(110deg, rgba(81, 5, 25, .48), rgba(5,3,9,.8));
+  box-shadow: 0 0 22px rgba(205, 0, 42, .12);
+}
+summary { color: #ffad79; letter-spacing: .025em; }
+summary::before {
+  border: 1px solid #b61a3c;
+  border-radius: 0;
+  color: #ff6634;
+  background: rgba(100, 0, 30, .3);
+}
+details p { color: #e1cbd0; }
+
+/* Panell lateral: avís d'evacuació tacat de sang */
+.sidebar {
+  top: 1rem;
+  padding: 1.6rem 1.35rem;
+  border: 1px solid rgba(255, 70, 43, .5);
+  border-radius: 0;
+  background:
+    linear-gradient(160deg, rgba(59, 5, 24, .97), rgba(8, 5, 11, .98) 50%, rgba(24, 6, 17, .98)),
+    url("img/bg-terror-noise.png") center / 400px;
+  box-shadow: 0 22px 65px rgba(0,0,0,.8), inset 0 0 35px rgba(178,0,42,.16);
+}
+.sidebar::before {
+  content: "☠  ALERTA DE VILA ROURE  ☠";
+  margin: -.25rem 0 1.3rem;
+  padding: .65rem .2rem;
+  border-top: 2px solid #d11a36;
+  border-bottom: 2px solid #d11a36;
+  color: #ff9562;
+  font-family: Impact, Haettenschweiler, fantasy;
+  font-size: .9rem;
+  letter-spacing: .13em;
+  text-shadow: 0 0 12px #e10a31;
+}
+.sidebar h2 { font-size: 1.8rem; }
+.sidebar h3 { margin-top: 1.8rem; }
+.sidebar p, .sidebar li { color: #e3cbd1; }
+
+.site-footer {
+  position: relative;
+  margin-top: 5rem;
+  padding: 3.5rem 1rem 2.5rem;
+  border-top: 3px solid #6e0824;
+  color: #c69ca8;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(150,0,35,.22), transparent 24rem),
+    #030207;
+  box-shadow: 0 -20px 55px rgba(0,0,0,.7);
+  text-align: center;
+  font-family: Georgia, serif;
+  letter-spacing: .12em;
+}
+.site-footer::before {
+  content: "✦  ☠  ✦  ☠  ✦";
+  display: block;
+  margin-bottom: 1rem;
+  color: #e83a31;
+  font-size: 1.2rem;
+  letter-spacing: .9rem;
+  text-shadow: 0 0 15px #c00;
+}
+
+:focus-visible { outline: 2px solid #ff8a4c; outline-offset: 4px; }
+.skip-link { background: #f2e8e8; color: #18040c; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: relative; top: auto; }
+  .site-header { min-height: 340px; }
+  .brand { padding-top: 4.3rem; }
+}
+@media (max-width: 560px) {
+  .site-header { min-height: 310px; }
+  .brand { width: calc(100% - 2rem); padding: 3.6rem 0 2.3rem; }
+  .brand h1 { font-size: clamp(3.2rem, 16vw, 5.2rem); }
+  .brand::before { letter-spacing: .35rem; }
+  .tagline { max-width: 95%; letter-spacing: .04em; }
+  .layout { width: calc(100% - 1.2rem); margin-top: 1.3rem; }
+  .content section { padding: 1.2rem .95rem; }
+  .main-nav ul { gap: .35rem; }
+  .main-nav a { padding: .48rem .58rem; font-size: .68rem; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+
+/* ==========================================================
+   NADAL ZOMBIE // ATMOSFERA VIVA
+   Capa d'efectes CSS originals: sense collage ni imatge copiada.
+   ========================================================== */
+
+:root {
+  --sang-viva: #e50935;
+  --brasa-viva: #ff6a24;
+  --gel-fantasma: #b8d7e9;
+  --verd-verí: #8da86a;
+  --fum: rgba(188, 205, 211, .13);
+}
+
+/* Profunditat: cel nocturn, resplendor lunar i brases */
+body {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 7%, rgba(166, 0, 38, .28), transparent 25rem),
+    radial-gradient(ellipse at 6% 72%, rgba(29, 68, 61, .19), transparent 30rem),
+    radial-gradient(ellipse at 95% 43%, rgba(255, 74, 25, .10), transparent 24rem),
+    linear-gradient(180deg, #08030a 0%, #100711 34%, #050509 100%);
+  background-attachment: fixed;
+}
+
+/* Dues capes atmosfèriques independents: brases i boira */
+body::before {
+  z-index: 18;
+  opacity: .46;
+  background:
+    url("img/brases.svg") 0 0 / 620px 480px repeat,
+    url("img/overlay-flocs.svg") 0 0 / 310px auto repeat;
+  mix-blend-mode: screen;
+  animation: cendra-cau 28s linear infinite;
+}
+body::after {
+  z-index: 17;
+  opacity: .34;
+  background:
+    url("img/boira.svg") center 35% / 1100px 460px repeat-x,
+    radial-gradient(ellipse at 50% 100%, rgba(115, 3, 29, .20), transparent 52%);
+  mix-blend-mode: screen;
+  animation: boira-errant 19s ease-in-out infinite alternate;
+}
+@keyframes cendra-cau {
+  from { background-position: 0 -500px, 0 -310px; }
+  to { background-position: 180px 800px, -90px 620px; }
+}
+@keyframes boira-errant {
+  from { transform: translate3d(-2%, 0, 0) scale(1.02); opacity: .16; }
+  to { transform: translate3d(2%, -1.5%, 0) scale(1.08); opacity: .38; }
+}
+@keyframes batec-sang {
+  0%, 100% { opacity: .68; filter: drop-shadow(0 0 5px rgba(255,25,48,.25)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 18px rgba(255,25,48,.8)); }
+}
+@keyframes espurna {
+  0%, 100% { opacity: .55; transform: translateY(0) scale(.96); }
+  50% { opacity: 1; transform: translateY(-5px) scale(1.04); }
+}
+@keyframes llum-falla {
+  0%, 8%, 10%, 28%, 31%, 70%, 73%, 100% { opacity: 1; }
+  9%, 29%, 72% { opacity: .25; }
+}
+@keyframes fum-passa {
+  from { transform: translateX(-8%) translateY(2%); }
+  to { transform: translateX(8%) translateY(-2%); }
+}
+@keyframes ratpenats-volen {
+  from { background-position: 0 0; transform: translateX(-2%); }
+  to { background-position: 900px 30px; transform: translateX(2%); }
+}
+@keyframes gel-brilla {
+  0%, 100% { box-shadow: inset 0 0 18px rgba(186,221,245,.04), 0 0 0 rgba(186,221,245,0); }
+  50% { box-shadow: inset 0 0 28px rgba(186,221,245,.10), 0 0 24px rgba(186,221,245,.09); }
+}
+
+/* Lluna carmesí abstracta: només CSS, no s'hi enganxa cap referència */
+.site-header {
+  min-height: 430px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 75, 58, .48);
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(113, 0, 30, .30), transparent 42%),
+    linear-gradient(180deg, rgba(5,2,9,.12), rgba(5,2,9,.95)),
+    repeating-linear-gradient(115deg, transparent 0 82px, rgba(255,255,255,.018) 83px 84px),
+    #08030a;
+  box-shadow: 0 30px 90px rgba(0,0,0,.9), inset 0 -35px 48px rgba(0,0,0,.72);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 26px;
+  right: max(8%, calc((100vw - 1180px) / 2 + 95px));
+  width: clamp(130px, 20vw, 245px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: .88;
+  background:
+    radial-gradient(circle at 31% 29%, rgba(255,193,166,.7) 0 2%, transparent 3%),
+    radial-gradient(circle at 63% 62%, rgba(54,0,22,.55) 0 8%, transparent 9%),
+    radial-gradient(circle at 34% 68%, rgba(60,0,25,.5) 0 11%, transparent 12%),
+    radial-gradient(circle at 54% 37%, rgba(255,117,107,.35) 0 5%, transparent 6%),
+    radial-gradient(circle at 50% 50%, #ff5260 0%, #c20a36 43%, #65051f 72%, rgba(42,0,17,.15) 74%);
+  box-shadow: 0 0 35px 8px rgba(231,0,48,.28), 0 0 115px 38px rgba(174,0,39,.2);
+  animation: batec-sang 7s ease-in-out infinite;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .48;
+  background: url("img/ratpenats.svg") 0 34px / 900px 220px repeat-x;
+  animation: ratpenats-volen 42s linear infinite alternate;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+.brand { position: relative; z-index: 1; padding-top: 5rem; }
+.brand h1 {
+  letter-spacing: .075em;
+  text-shadow: 0 3px 0 #290612, 0 8px 0 rgba(0,0,0,.55),
+    0 0 12px rgba(255,35,48,.62), 0 0 44px rgba(202,0,41,.52);
+  animation: aparicio .9s both, brasa-roja 4.5s ease-in-out 1s infinite;
+}
+.brand h1::before {
+  content: "☠";
+  color: #ff7040;
+  text-shadow: 0 0 9px #ff371f, 0 0 30px rgba(255,0,35,.9);
+  animation: espurna 3s ease-in-out infinite;
+}
+.tagline {
+  color: #d7bdc6;
+  text-shadow: 0 0 12px rgba(255,40,60,.45);
+}
+
+/* Cable de llums: punts de llum al llarg de la navegació */
+.main-nav {
+  position: relative;
+  border-top: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(90deg, rgba(3,2,7,.96), rgba(24,5,14,.9), rgba(3,2,7,.96));
+  box-shadow: 0 -10px 35px rgba(0,0,0,.35), 0 10px 25px rgba(0,0,0,.28);
+}
+.main-nav::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 3%;
+  right: 3%;
+  height: 9px;
+  background: radial-gradient(ellipse at center, #ffbd74 0 2px, transparent 4px) 0 0 / 54px 9px repeat-x;
+  filter: drop-shadow(0 0 5px #ff542a);
+  animation: llum-falla 8s steps(1,end) infinite;
+}
+.main-nav a {
+  border-color: rgba(255,100,75,.22);
+  background: linear-gradient(145deg, rgba(49,12,25,.86), rgba(9,10,14,.94));
+  box-shadow: inset 0 1px rgba(255,255,255,.05), 0 5px 16px rgba(0,0,0,.25);
+}
+.main-nav a::before { color: #ff8b42; text-shadow: 0 0 8px #ff3c23; }
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  border-color: #ff7849;
+  box-shadow: 0 0 8px rgba(255,74,40,.35), 0 0 24px rgba(214,0,48,.3), inset 0 0 18px rgba(255,75,35,.12);
+}
+
+/* Panells amb vora viva, reflexos i cantonades gelades */
+.content section {
+  isolation: isolate;
+  border-color: rgba(191,133,145,.24);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(173,0,40,.14), transparent 48%),
+    linear-gradient(135deg, rgba(28,14,24,.97), rgba(8,9,14,.97) 60%, rgba(23,9,17,.96));
+  box-shadow: 0 24px 70px rgba(0,0,0,.72), inset 0 1px rgba(255,255,255,.045);
+}
+.content section:nth-child(2n) {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgba(68,91,67,.12), transparent 48%),
+    linear-gradient(135deg, rgba(19,22,22,.97), rgba(8,8,13,.98) 62%, rgba(35,8,19,.96));
+}
+.content section::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7d142b 15%, #ff6a2b 48%, #c4d9e7 72%, transparent);
+  box-shadow: 0 0 12px rgba(255,70,43,.5);
+}
+.content section::after {
+  content: "✧";
+  top: .7rem;
+  right: 1rem;
+  color: rgba(255,105,66,.36);
+  text-shadow: 0 0 12px rgba(255,46,43,.55);
+  animation: espurna 5s ease-in-out infinite;
+}
+.content section:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,103,67,.5);
+  box-shadow: 0 32px 85px rgba(0,0,0,.82), 0 0 28px rgba(185,0,43,.13);
+}
+.content h2, .sidebar h2 {
+  color: #f0e2e5;
+  text-shadow: 0 0 16px rgba(255,44,55,.18), 0 2px 3px #000;
+}
+.content h2::after, .sidebar h2::after {
+  height: 2px;
+  background: linear-gradient(90deg, #ff6b34, #a60032, #d5e5ee, transparent);
+  box-shadow: 0 0 12px rgba(255,60,37,.32);
+}
+.content h3, .sidebar h3 {
+  color: #ffb078;
+  text-shadow: 0 0 13px rgba(255,87,42,.18);
+}
+
+/* Llistes: petites marques com urpes */
+.content li::marker, .sidebar li::marker { color: #ff7445; }
+.content section > ol > li { padding-left: .4rem; }
+.content section > ul > li::marker { content: "✦  "; color: #b7c9a0; }
+
+/* Taules: metall ennegrit i reflexos vermells */
+table {
+  border-color: rgba(255,103,73,.28);
+  background: rgba(3,4,8,.62);
+  box-shadow: 0 14px 32px rgba(0,0,0,.35), inset 0 0 25px rgba(130,0,35,.06);
+}
+thead th {
+  color: #ffe4d7;
+  background: linear-gradient(110deg, #36111f, #17151b 55%, #3b1a20);
+  border-bottom-color: #ff6c38;
+  text-shadow: 0 0 10px rgba(255,100,52,.22);
+}
+tbody tr { transition: background .25s ease, box-shadow .25s ease; }
+tbody tr:nth-child(even) { background: rgba(180,30,55,.055); }
+tbody tr:hover {
+  background: rgba(203,30,55,.16);
+  box-shadow: inset 3px 0 #ff6b38;
+}
+tbody th { color: #ffb178; }
+code {
+  color: #ffd1a4;
+  padding: .12rem .32rem;
+  border: 1px solid rgba(255,113,68,.22);
+  border-radius: 4px;
+  background: rgba(100,13,31,.25);
+  box-shadow: inset 0 0 12px rgba(255,60,32,.08);
+}
+
+/* Mapa: marc il·luminat, sense modificar ni tapar la imatge */
+.mapa {
+  border: 1px solid rgba(255,111,76,.48);
+  background: #08090d;
+  box-shadow: 0 0 0 1px rgba(186,215,230,.12), 0 0 0 7px rgba(160,0,35,.08),
+    0 22px 50px rgba(0,0,0,.65), 0 0 35px rgba(185,0,42,.15);
+  filter: saturate(.82) contrast(1.08);
+}
+.mapa:hover {
+  filter: saturate(1.12) contrast(1.12) brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(255,150,110,.4), 0 0 0 7px rgba(160,0,35,.12),
+    0 24px 60px rgba(0,0,0,.7), 0 0 48px rgba(255,38,44,.22);
+}
+figcaption { color: #c6b3bd; }
+mark {
+  color: #ffe2c4;
+  background: linear-gradient(120deg, rgba(126,17,37,.65), rgba(37,13,22,.8));
+  border-color: rgba(255,115,72,.35);
+  box-shadow: 0 0 12px rgba(255,70,39,.12);
+}
+
+/* Cronologia: fil de sang incandescent */
+#cronologia ol::before {
+  width: 3px;
+  background: linear-gradient(#d7e7f2, #6e9a9d, #a90034, #ff642f);
+  box-shadow: 0 0 14px rgba(255,54,49,.38);
+}
+#cronologia li {
+  border-color: rgba(202,130,145,.17);
+  background: linear-gradient(100deg, rgba(30,8,18,.7), rgba(6,7,11,.55));
+  transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+#cronologia li:hover {
+  transform: translateX(6px);
+  border-color: rgba(255,106,65,.48);
+  background: rgba(90,10,30,.25);
+}
+#cronologia li::before {
+  border-color: #f5d9d4;
+  background: #c90036;
+  box-shadow: 0 0 0 4px rgba(201,0,54,.18), 0 0 18px rgba(255,89,43,.7);
+}
+
+/* Cita com una pàgina arrencada d'un llibre maleït */
+blockquote {
+  border-color: rgba(255,121,73,.32);
+  border-left-color: #d30039;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(174,0,43,.22), transparent 58%),
+    linear-gradient(120deg, rgba(43,13,25,.88), rgba(7,8,12,.94));
+  box-shadow: inset 0 0 35px rgba(0,0,0,.35), 0 12px 35px rgba(0,0,0,.32);
+}
+blockquote::after {
+  content: "☠";
+  color: rgba(255,105,67,.38);
+  text-shadow: 0 0 15px rgba(255,45,43,.35);
+}
+
+/* FAQ: desplegables com armariets rovellats */
+details {
+  border-color: rgba(195,126,139,.23);
+  background: linear-gradient(110deg, rgba(29,12,21,.75), rgba(5,7,11,.75));
+}
+details:hover { border-color: rgba(255,112,68,.42); }
+details[open] {
+  border-color: rgba(255,112,68,.58);
+  box-shadow: inset 0 0 22px rgba(171,0,40,.10), 0 0 20px rgba(171,0,40,.08);
+}
+summary { color: #ffc08c; }
+summary::before {
+  border-color: rgba(255,112,68,.45);
+  color: #ff7948;
+  box-shadow: 0 0 10px rgba(255,80,40,.12);
+}
+
+/* Panell lateral: vidre fumat, reflexos de brasa */
+.sidebar {
+  border-color: rgba(255,113,69,.36);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(180,0,43,.18), transparent 52%),
+    linear-gradient(155deg, rgba(35,17,25,.96), rgba(7,9,13,.98) 55%, rgba(18,19,17,.96));
+  box-shadow: 0 25px 75px rgba(0,0,0,.78), inset 0 0 0 1px rgba(255,255,255,.035),
+    inset 0 0 35px rgba(130,0,32,.08);
+  animation: gel-brilla 8s ease-in-out infinite;
+}
+.sidebar::before {
+  color: #ffad79;
+  border-color: rgba(255,115,69,.28);
+  text-shadow: 0 0 12px rgba(255,71,44,.28);
+}
+.sidebar h3 { border-top-color: rgba(255,110,75,.2); }
+.sidebar p, .sidebar ul { color: #d3c4c9; }
+
+/* Peu de pàgina amb boira i llum de brasa */
+.site-footer {
+  border-top-color: rgba(255,95,67,.25);
+  color: #bdaab2;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(145,0,39,.18), transparent 60%),
+    linear-gradient(90deg, transparent, rgba(19,7,15,.95), transparent);
+  box-shadow: 0 -18px 45px rgba(0,0,0,.32);
+}
+
+/* Detalls de gel a les vores, activats en pantalles grans */
+@media (min-width: 901px) {
+  .layout { gap: 2rem; }
+  .content section { backdrop-filter: blur(7px); }
+  .sidebar { backdrop-filter: blur(10px); }
+}
+@media (max-width: 600px) {
+  .site-header { min-height: 350px; }
+  .site-header::before { top: 12px; right: 4%; width: 130px; opacity: .62; }
+  .brand { padding-top: 4.5rem; }
+  .site-header::after { opacity: .28; }
+  body::before { opacity: .30; background-size: 480px 380px, 260px auto; }
+}
+
+/* No imposem moviment a qui ha demanat reducció d'animacions */
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .site-header::before, .site-header::after,
+  .brand h1, .brand h1::before, .sidebar, .main-nav::before {
+    animation: none !important;
+  }
+}
